@@ -19,3 +19,15 @@ Files in this folder:
 | Launch | `mpjrun -dev niodev -machinesfile machines` | `mpjrun -dev hybdev -machinesfile machines` | `mpjrun -dev native` (no MPJ daemons needed) |
 | Best for | Portable clusters of single-core or mixed machines | Clusters of multicore nodes | Getting native MPI speed / fast interconnects from Java |
 
+## 2. The machines configuration file
+
+A plain text file (usually called `machines`) placed in the folder you launch from or passed
+with `-machinesfile`:
+
+- one host name or IP address per line;
+- the order of lines decides which ranks go where (rank 0 on the first host, ...); with more ranks
+  than lines the list is reused round-robin;
+- every host must be reachable and run the MPJ daemon (except for `-dev native` and `multicore`).
+
+See `conf/machines` for an example.
+
