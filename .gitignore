@@ -6,3 +6,9 @@ bin/
 .settings/
 .project
 .classpath
+# MPJ Express logs
+logs/
+*.log
+# OS / editor files
+.DS_Store
+Thumbs.db
