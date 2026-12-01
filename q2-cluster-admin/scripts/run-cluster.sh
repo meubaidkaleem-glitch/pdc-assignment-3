@@ -5,3 +5,5 @@ set -e
 cd "$(dirname "$0")/.."
 mkdir -p bin
 javac -cp "$MPJ_HOME/lib/mpj.jar" -d bin src/RuntimeInfo.java
+"$MPJ_HOME/bin/mpjrun.sh" -np 4 -dev niodev -machinesfile conf/machines \
+  -wdir "$PWD/bin" -jvmargs "-Xmx512m" RuntimeInfo alpha beta
