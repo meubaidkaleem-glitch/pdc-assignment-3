@@ -27,3 +27,9 @@ public class RuntimeInfo {
         long maxMb = rt.maxMemory() / (1024 * 1024);
         long totalMb = rt.totalMemory() / (1024 * 1024);
 
+        System.out.println("Rank " + rank + "/" + size
+                + " host=" + host
+                + " appArgs=" + Arrays.toString(appArgs)
+                + " maxHeap=" + maxMb + "MB"
+                + " currentHeap=" + totalMb + "MB");
+
