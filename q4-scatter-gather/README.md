@@ -56,3 +56,20 @@ at the root.
 6. `Gather` collects the four doubled blocks into a **new** array `gatherbuf` at process 0.
 7. Process 0 prints the final array; everyone calls `MPI.Finalize()`.
 
+## 6. Run and expected output
+
+```
+scripts\run.bat          (Windows)
+./scripts/run.sh         (Linux)
+```
+
+```
+Root original array : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Process 0 received : [1, 2, 3, 4]
+Process 0 doubled  : [2, 4, 6, 8]
+Process 1 received : [5, 6, 7, 8]
+...
+Root gathered array : [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32]
+```
+
+The per-process lines can appear in any order because the ranks print at the same time.
