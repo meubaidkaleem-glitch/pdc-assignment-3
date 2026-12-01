@@ -1,3 +1,6 @@
 # MPJ Express machines file
 # One host name or IP per line. Rank 0 runs on the first entry.
 node01
+node02
+node03
+node04
