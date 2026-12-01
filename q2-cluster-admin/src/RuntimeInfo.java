@@ -33,3 +33,7 @@ public class RuntimeInfo {
                 + " maxHeap=" + maxMb + "MB"
                 + " currentHeap=" + totalMb + "MB");
 
+        MPI.COMM_WORLD.Barrier();
+        MPI.Finalize();
+    }
+}
