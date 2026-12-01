@@ -73,3 +73,7 @@ public class PingPong {
                     + counter[0] + " from Process 1");
         }
 
+        System.out.println("Process 0: counter reached " + counter[0]
+                + " after " + round + " round trips, stopping.");
+    }
+
