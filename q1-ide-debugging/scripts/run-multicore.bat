@@ -6,3 +6,6 @@ if "%MPJ_HOME%"=="" (
 )
 if not exist bin mkdir bin
 javac -cp "%MPJ_HOME%\lib\mpj.jar" -d bin src\DebugSum.java || exit /b 1
+cd bin
+call mpjrun.bat -np 4 -dev multicore DebugSum
+cd ..
