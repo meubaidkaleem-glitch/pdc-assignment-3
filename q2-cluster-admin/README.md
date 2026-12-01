@@ -59,3 +59,16 @@ Arguments after the class name go to the program. MPJ Express adds its own argum
 the program must use the array **returned by `MPI.Init(args)`**, which contains only the application
 arguments (`alpha`, `beta` above).
 
+## 5. Logging
+
+MPJ Express uses log4j. Logging is switched on in `$MPJ_HOME/conf/mpjexpress.conf`, which has
+separate log-level entries for:
+
+- the **runtime / launch scripts** (`mpjrun`),
+- the **daemon** (`mpjdaemon`),
+- the **core libraries** (the communication device layers).
+
+Set the level (e.g. `DEBUG` or `INFO` instead of `OFF`) for the part you want to trace; use the exact
+key names from the file in your installation. Log files are written to `$MPJ_HOME/logs`. Restart the
+daemons (`mpjhalt` then `mpjboot`) so they pick up the new level.
+
