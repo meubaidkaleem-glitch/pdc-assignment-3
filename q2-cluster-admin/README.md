@@ -72,3 +72,10 @@ Set the level (e.g. `DEBUG` or `INFO` instead of `OFF`) for the part you want to
 key names from the file in your installation. Log files are written to `$MPJ_HOME/logs`. Restart the
 daemons (`mpjhalt` then `mpjboot`) so they pick up the new level.
 
+## 6. Running
+
+```
+./scripts/cluster-daemons.sh boot         # start daemons on every host in conf/machines
+./scripts/run-cluster.sh                  # compile and run RuntimeInfo on niodev with -Xmx512m
+./scripts/cluster-daemons.sh halt         # stop daemons
+```
