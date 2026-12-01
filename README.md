@@ -18,3 +18,14 @@ Java message-passing programs and notes using **MPJ Express**.
 - MPJ Express, with `MPJ_HOME` set and `%MPJ_HOME%\bin` (or `$MPJ_HOME/bin`) on `PATH`
 - Eclipse with the MPJ Express Debugger plugin (Q1 only)
 
+## Branches
+
+Each program was developed on its own branch and then merged into `main`:
+
+| Branch | Work |
+|---|---|
+| `q1-ide-debugging` | Question 1 |
+| `q2-cluster-admin` | Question 2 |
+| `q3-ping-pong` | Question 3 |
+| `q4-scatter-gather` | Question 4 |
+
