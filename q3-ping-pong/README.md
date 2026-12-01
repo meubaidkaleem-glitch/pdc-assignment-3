@@ -41,3 +41,23 @@ Any MPI program can be written with only these six; everything else is for conve
 - **`MPI.COMM_NULL`** - an "invalid / no communicator" value. Returned for example by `Split` or
   `Create` for processes that are not members of the new group; it must not be used for communication.
 
+## 5. Ping-pong design
+
+```
+Process 0                           Process 1
+counter = 0
+Send(counter)  --- tag 100 --->     Recv(counter)
+                                    counter = counter + 1
+Recv(counter)  <--- tag 200 ---     Send(counter)
+... repeat while counter < 10 ...
+Finalize()                          Finalize()
+```
+
+- Process 0 owns the counter and starts at 0.
+- Process 1 adds 1 each time and sends the value back.
+- Both loops use the same condition `counter < 10`. When process 1 sends back `10` its loop
+  ends; when process 0 receives `10` its loop ends too, so neither side is left waiting and both
+  reach `MPI.Finalize()` (10 round trips).
+- Different tags for the two directions make the messages easy to tell apart in the debugger.
+- The program checks that it runs with exactly 2 processes and exits cleanly otherwise.
+
