@@ -26,3 +26,9 @@ C:\Program Files (x86)\Microsoft SDKs\MPI\Include
   `C:\Program Files (x86)\Microsoft SDKs\MPI\Lib\x64`
 - *Linker > Input > Additional Dependencies*: add `msmpi.lib`
 
+## Step 4 - Add the native sources
+
+From the MPJ Express source tree (the native device sources under `src/mpjdev/natmpjdev`) add all
+`.c` files to *Source Files* and all `.h` JNI header files to *Header Files*
+(*Add > Existing Item...*).
+
