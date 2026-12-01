@@ -49,3 +49,8 @@ public class PingPong {
             runProcessOne();
         }
 
+        // ---- Stage 3: shut down cleanly ----
+        System.out.println("Process " + rank + " finished, calling MPI.Finalize()");
+        MPI.Finalize();
+    }
+
