@@ -23,3 +23,7 @@ public class RuntimeInfo {
         int size = MPI.COMM_WORLD.Size();
         String host = MPI.Get_processor_name();
 
+        Runtime rt = Runtime.getRuntime();
+        long maxMb = rt.maxMemory() / (1024 * 1024);
+        long totalMb = rt.totalMemory() / (1024 * 1024);
+
