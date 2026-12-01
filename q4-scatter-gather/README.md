@@ -46,3 +46,13 @@ into one array. Only the root's receive buffer is filled.
 Send-side arguments of Scatter matter only at the root; receive-side arguments of Gather matter only
 at the root.
 
+## 5. Program specification
+
+1. Start MPI, read rank and size; stop with a message unless `size == 4`.
+2. `UNIT_SIZE = 4`, so the full array has `4 * 4 = 16` elements.
+3. Process 0 fills `sendbuf` with `1 .. 16`.
+4. `Scatter` gives each process 4 values in `recvbuf`.
+5. Each process doubles its 4 values in place.
+6. `Gather` collects the four doubled blocks into a **new** array `gatherbuf` at process 0.
+7. Process 0 prints the final array; everyone calls `MPI.Finalize()`.
+
