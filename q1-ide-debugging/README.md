@@ -23,3 +23,17 @@ echo %MPJ_HOME%
 mpjrun.bat -np 2 -dev multicore  (should print the usage / start without "not recognised")
 ```
 
+## 2. Installing the MPJ Express Debugger plugin
+
+1. **Unpack** the MPJ Express Debugger archive (right-click > Extract All). Inside it there is the
+   debugger plugin `.jar` file.
+2. **Close Eclipse** if it is running.
+3. **Copy the JAR** into the `plugins` folder of the Eclipse installation, e.g.
+   `C:\eclipse\plugins\`. (Copy the JAR itself, not the folder it came in.)
+4. **Launch Eclipse as Administrator**: right-click `eclipse.exe` > *Run as administrator*.
+   Eclipse scans `plugins` on start-up and registers the new launcher; without admin rights it
+   may be unable to write the plugin cache under Program Files.
+5. **Verify**: *Run > Run Configurations...* — the left-hand list must now contain
+   **MPJ Express Application**. If it is missing, restart Eclipse with `eclipse.exe -clean` (as
+   Administrator) so the plugin cache is rebuilt.
+
