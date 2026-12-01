@@ -32,3 +32,11 @@ From the MPJ Express source tree (the native device sources under `src/mpjdev/na
 `.c` files to *Source Files* and all `.h` JNI header files to *Header Files*
 (*Add > Existing Item...*).
 
+## Step 5 - Build and deploy
+
+1. Build in **Release | x64**.
+2. Copy `x64\Release\nativempjdev.dll` into `%MPJ_HOME%\lib`.
+3. Test: `mpjrun.bat -np 2 -dev native RuntimeInfo` (MS-MPI's `mpiexec` must be on `PATH`).
+
+If Java reports `UnsatisfiedLinkError`, the DLL is missing from `%MPJ_HOME%\lib`, was built as 32-bit,
+or `msmpi.dll` is not on `PATH`.
