@@ -22,3 +22,11 @@ public class DebugSum {
     private static final int SUM_TAG = 7;
     private static final int ROOT = 0;
 
+    public static void main(String[] args) throws MPIException {
+        MPI.Init(args);
+        int rank = MPI.COMM_WORLD.Rank();
+        int size = MPI.COMM_WORLD.Size();
+        String host = MPI.Get_processor_name();
+
+        System.out.println("Process " + rank + " of " + size + " started on " + host);
+
