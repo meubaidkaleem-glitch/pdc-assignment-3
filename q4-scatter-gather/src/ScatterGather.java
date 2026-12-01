@@ -39,3 +39,8 @@ public class ScatterGather {
             return;
         }
 
+        int total = UNIT_SIZE * size;          // 16 elements
+        int[] sendbuf = new int[total];        // full dataset (meaningful at root only)
+        int[] recvbuf = new int[UNIT_SIZE];    // this process's 4-element slice
+        int[] gatherbuf = new int[total];      // doubled results (filled at root only)
+
