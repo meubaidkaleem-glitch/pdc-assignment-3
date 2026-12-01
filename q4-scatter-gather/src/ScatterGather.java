@@ -15,3 +15,12 @@ import mpi.MPIException;
  */
 public class ScatterGather {
 
+    /** Rank that owns the full dataset. */
+    private static final int ROOT = 0;
+
+    /** Number of elements every process receives. */
+    private static final int UNIT_SIZE = 4;
+
+    /** The program is written for exactly four processes. */
+    private static final int EXPECTED_PROCS = 4;
+
