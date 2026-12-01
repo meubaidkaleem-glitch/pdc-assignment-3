@@ -54,3 +54,6 @@ public class DebugSum {
                     + " (expected " + ((long) N * (N + 1) / 2) + ")");
         }
 
+        MPI.Finalize();
+    }
+
