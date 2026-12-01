@@ -42,3 +42,10 @@ public class PingPong {
             return;
         }
 
+        // ---- Stage 2: exchange data ----
+        if (rank == PROC_ZERO) {
+            runProcessZero();
+        } else {
+            runProcessOne();
+        }
+
