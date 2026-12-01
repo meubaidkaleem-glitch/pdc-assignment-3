@@ -89,3 +89,10 @@ public class PingPong {
             MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, PROC_ZERO, PING_TAG);
             System.out.println("    Process 1 received counter = " + counter[0]);
 
+            counter[0] = counter[0] + 1;
+            System.out.println("    Process 1 incremented counter to " + counter[0]
+                    + ", sending back");
+            MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, PROC_ZERO, PONG_TAG);
+        }
+    }
+}
