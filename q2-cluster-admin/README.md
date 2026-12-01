@@ -7,3 +7,15 @@ Files in this folder:
 - `scripts/` - daemon administration and cluster run scripts
 - `native/BUILD-NATIVE.md` - Visual Studio steps for `nativempjdev.dll`
 
+## 1. Communication devices compared
+
+| | `niodev` | `hybdev` | `native` |
+|---|---|---|---|
+| Built on | Java New I/O (`java.nio`) socket channels | `smpdev` (shared memory threads) **+** `niodev` | JNI wrapper over a native MPI library (MS-MPI, MPICH, Open MPI) |
+| Pure Java? | Yes | Yes | No - needs `nativempjdev` library and an installed MPI |
+| Inside one node | TCP over loopback between JVMs | Threads in one JVM per node exchange data through shared memory | Whatever the native MPI uses (shared memory) |
+| Between nodes | TCP sockets, non-blocking selectors, eager protocol for small messages and rendezvous for large ones | `niodev` between the per-node JVMs | Native MPI transport (TCP, InfiniBand, ...) |
+| Processes | One JVM per rank, started by the daemons | One JVM per node, ranks are threads inside it | One JVM per rank, started by the native `mpiexec` |
+| Launch | `mpjrun -dev niodev -machinesfile machines` | `mpjrun -dev hybdev -machinesfile machines` | `mpjrun -dev native` (no MPJ daemons needed) |
+| Best for | Portable clusters of single-core or mixed machines | Clusters of multicore nodes | Getting native MPI speed / fast interconnects from Java |
+
