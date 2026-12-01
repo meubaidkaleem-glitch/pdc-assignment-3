@@ -39,3 +39,7 @@ public class DebugSum {
         System.out.println("Process " + rank + " summed " + start + ".." + end
                 + " = " + local[0]);
 
+        if (rank != ROOT) {
+            // BREAKPOINT: watch each worker thread reach its Send
+            MPI.COMM_WORLD.Send(local, 0, 1, MPI.LONG, ROOT, SUM_TAG);
+        } else {
