@@ -3,3 +3,10 @@
 Prerequisites: Visual Studio with the *Desktop development with C++* workload, a 64-bit JDK,
 and MS-MPI (both the runtime and the SDK) installed.
 
+## Step 1 - Empty DLL project
+
+1. *File > New > Project > Empty Project (C++)*, name it `nativempjdev`.
+2. Set the platform to **x64** (it must match the 64-bit JVM).
+3. *Project > Properties > Configuration Properties > General > Configuration Type* =
+   **Dynamic Library (.dll)**.
+
