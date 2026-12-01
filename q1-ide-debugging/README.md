@@ -56,3 +56,23 @@ mpjrun.bat -np 2 -dev multicore  (should print the usage / start without "not re
 4. *Apply* then *Run*. The Console shows one "Process r of 4 started" line per rank and the
    total `5050`.
 
+## 5. Local debugging workflow
+
+1. Open the same configuration, go to the **MPJ Parameters** tab and add the debug port
+   parameter with **value = `8000`**. The launcher starts the JVM with a JDWP agent listening
+   on that port and Eclipse attaches to it automatically.
+2. Set breakpoints in `DebugSum.java` by double-clicking the left margin on the lines
+   marked `// BREAKPOINT`.
+3. Start with *Debug* (the bug icon) instead of *Run*. Accept the prompt to switch to the
+   **Debug Perspective**.
+4. In the **Debug** view each MPJ rank appears as its own thread (multicore device). Select a
+   thread to see that rank's stack, and its `rank`, `start`, `end`, `local` values in the
+   **Variables** view.
+5. Stepping controls:
+   - **Step Into (F5)** on `partialSum(start, end)` enters the helper method.
+   - **Step Over (F6)** runs the loop body one line at a time without entering calls.
+   - **Step Return (F7)** finishes `partialSum` and returns to `main`.
+   - **Resume (F8)** runs to the next breakpoint, e.g. the worker `Send` or the root `Recv`.
+6. Because ranks block on `Send`/`Recv`, resume the workers before expecting the root's
+   receive loop to move on.
+
