@@ -26,3 +26,23 @@ Gather is the inverse. Every rank sends `sendcount` elements; the root places th
 at position `recvoffset + i * recvcount` of its receive buffer, so the blocks come back in rank order
 into one array. Only the root's receive buffer is filled.
 
+## 4. The nine parameters
+
+`Scatter(sendbuf, sendoffset, sendcount, sendtype, recvbuf, recvoffset, recvcount, recvtype, root)`
+`Gather (sendbuf, sendoffset, sendcount, sendtype, recvbuf, recvoffset, recvcount, recvtype, root)`
+
+| # | Parameter | Meaning in Scatter | Meaning in Gather |
+|---|---|---|---|
+| 1 | `sendbuf` | Full array at the root | Each rank's local array |
+| 2 | `sendoffset` | Index in `sendbuf` where the first block starts | Index where this rank's data starts |
+| 3 | `sendcount` | Elements sent **to each** rank | Elements each rank sends |
+| 4 | `sendtype` | Element type, e.g. `MPI.INT` | Element type |
+| 5 | `recvbuf` | Each rank's receive array | Full result array at the root |
+| 6 | `recvoffset` | Where to store the block | Where block 0 goes at the root |
+| 7 | `recvcount` | Elements each rank receives | Elements received **from each** rank |
+| 8 | `recvtype` | Element type on receive | Element type on receive |
+| 9 | `root` | Rank that sends the data | Rank that collects the data |
+
+Send-side arguments of Scatter matter only at the root; receive-side arguments of Gather matter only
+at the root.
+
