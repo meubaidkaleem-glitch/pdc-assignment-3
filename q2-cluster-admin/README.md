@@ -45,3 +45,17 @@ The MPJ daemon on each node listens on port 10000 by default and starts JVMs for
 `scripts/cluster-daemons.sh` wraps these commands. The Linux scripts log in to the nodes over SSH, so
 password-less SSH from the head node is needed.
 
+## 4. JVM memory parameters and application arguments
+
+Heap and other JVM options are passed with `-jvmargs`:
+
+```
+mpjrun.sh -np 4 -dev niodev -machinesfile machines -jvmargs "-Xms256m -Xmx1024m" RuntimeInfo alpha beta
+```
+
+Every rank's JVM starts with these options; `RuntimeInfo` prints `Runtime.maxMemory()` to prove it.
+
+Arguments after the class name go to the program. MPJ Express adds its own arguments too, so
+the program must use the array **returned by `MPI.Init(args)`**, which contains only the application
+arguments (`alpha`, `beta` above).
+
