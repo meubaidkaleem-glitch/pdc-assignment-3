@@ -34,3 +34,8 @@ public class DebugSum {
         int start = rank * chunk + 1;
         int end = (rank == size - 1) ? N : start + chunk - 1;
 
+        // BREAKPOINT: use Step Into here to enter partialSum()
+        long[] local = {partialSum(start, end)};
+        System.out.println("Process " + rank + " summed " + start + ".." + end
+                + " = " + local[0]);
+
