@@ -14,3 +14,12 @@ import mpi.MPIException;
  */
 public class RuntimeInfo {
 
+    public static void main(String[] args) throws MPIException {
+        // MPJ Express passes its own arguments in args. MPI.Init() strips
+        // them and returns only the arguments meant for the application.
+        String[] appArgs = MPI.Init(args);
+
+        int rank = MPI.COMM_WORLD.Rank();
+        int size = MPI.COMM_WORLD.Size();
+        String host = MPI.Get_processor_name();
+
