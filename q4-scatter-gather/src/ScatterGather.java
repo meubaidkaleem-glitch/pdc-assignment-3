@@ -58,3 +58,8 @@ public class ScatterGather {
 
         System.out.println("Process " + rank + " received : " + Arrays.toString(recvbuf));
 
+        for (int i = 0; i < UNIT_SIZE; i++) {
+            recvbuf[i] = recvbuf[i] * 2;
+        }
+        System.out.println("Process " + rank + " doubled  : " + Arrays.toString(recvbuf));
+
