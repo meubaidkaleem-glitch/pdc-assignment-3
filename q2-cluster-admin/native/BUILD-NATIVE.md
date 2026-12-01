@@ -10,3 +10,13 @@ and MS-MPI (both the runtime and the SDK) installed.
 3. *Project > Properties > Configuration Properties > General > Configuration Type* =
    **Dynamic Library (.dll)**.
 
+## Step 2 - Include directories
+
+*C/C++ > General > Additional Include Directories*:
+
+```
+%JAVA_HOME%\include
+%JAVA_HOME%\include\win32
+C:\Program Files (x86)\Microsoft SDKs\MPI\Include
+```
+
