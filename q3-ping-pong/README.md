@@ -33,3 +33,11 @@ Any MPI program can be written with only these six; everything else is for conve
   `Gather`, `Reduce`, `Barrier`, ...). There are no tags; the library chooses an efficient pattern
   (for example tree-based). If one rank skips the call, the others wait forever.
 
+## 4. Predefined communicators
+
+- **`MPI.COMM_WORLD`** - all processes started by `mpjrun`; ranks `0 .. np-1`. Used by default.
+- **`MPI.COMM_SELF`** - a communicator holding only the calling process (size 1, rank 0). Handy for
+  calling library routines that need a communicator on purely local data.
+- **`MPI.COMM_NULL`** - an "invalid / no communicator" value. Returned for example by `Split` or
+  `Create` for processes that are not members of the new group; it must not be used for communication.
+
