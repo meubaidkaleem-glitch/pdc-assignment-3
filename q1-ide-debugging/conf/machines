@@ -1,0 +1,3 @@
+# Hosts used for cluster-mode debugging (one per line).
+# Replace with your lab machine names or IP addresses.
+localhost
