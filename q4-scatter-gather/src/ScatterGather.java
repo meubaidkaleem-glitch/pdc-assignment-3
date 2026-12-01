@@ -72,3 +72,6 @@ public class ScatterGather {
             System.out.println("Root gathered array : " + Arrays.toString(gatherbuf));
         }
 
+        MPI.Finalize();
+    }
+}
