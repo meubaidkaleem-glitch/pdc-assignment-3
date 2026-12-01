@@ -44,3 +44,10 @@ public class ScatterGather {
         int[] recvbuf = new int[UNIT_SIZE];    // this process's 4-element slice
         int[] gatherbuf = new int[total];      // doubled results (filled at root only)
 
+        if (rank == ROOT) {
+            for (int i = 0; i < total; i++) {
+                sendbuf[i] = i + 1;
+            }
+            System.out.println("Root original array : " + Arrays.toString(sendbuf));
+        }
+
