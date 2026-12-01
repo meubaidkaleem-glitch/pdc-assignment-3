@@ -40,3 +40,8 @@ cd q2-cluster-admin  && scripts\run-local.bat      # RuntimeInfo, 4 processes, -
 
 On Linux use the matching `.sh` scripts.
 
+## Student
+
+- Name: ______________________
+- Registration No.: ______________________
+- Section: ______________________
