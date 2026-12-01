@@ -16,3 +16,9 @@ import mpi.MPIException;
  */
 public class DebugSum {
 
+    /** Sum the numbers 1..N. */
+    private static final int N = 100;
+
+    private static final int SUM_TAG = 7;
+    private static final int ROOT = 0;
+
