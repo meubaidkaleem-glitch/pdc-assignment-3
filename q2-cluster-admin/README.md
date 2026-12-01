@@ -31,3 +31,17 @@ with `-machinesfile`:
 
 See `conf/machines` for an example.
 
+## 3. Managing the daemons
+
+The MPJ daemon on each node listens on port 10000 by default and starts JVMs for `mpjrun`.
+
+| Task | Linux (`$MPJ_HOME/bin`) | Windows |
+|------|-----------|---------|
+| Boot daemons on all nodes | `mpjboot machines` | `mpjdaemon.bat -boot` on each node (or install it as a service with `installmpjd-windows.bat`) |
+| Check status | `mpjstatus machines` | `mpjdaemon.bat -status` |
+| Kill left-over MPJ processes | `mpjclean machines` | `mpjdaemon.bat -clean` |
+| Halt daemons | `mpjhalt machines` | `mpjdaemon.bat -halt` |
+
+`scripts/cluster-daemons.sh` wraps these commands. The Linux scripts log in to the nodes over SSH, so
+password-less SSH from the head node is needed.
+
