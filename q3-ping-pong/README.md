@@ -61,3 +61,19 @@ Finalize()                          Finalize()
 - Different tags for the two directions make the messages easy to tell apart in the debugger.
 - The program checks that it runs with exactly 2 processes and exits cleanly otherwise.
 
+## 6. Run and expected output
+
+```
+scripts\run.bat          (Windows)
+./scripts/run.sh         (Linux)
+```
+
+```
+[Round 1] Process 0 sends counter = 0 to Process 1
+    Process 1 received counter = 0
+    Process 1 incremented counter to 1, sending back
+[Round 1] Process 0 received counter = 1 from Process 1
+...
+[Round 10] Process 0 received counter = 10 from Process 1
+Process 0: counter reached 10 after 10 round trips, stopping.
+```
