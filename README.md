@@ -29,3 +29,14 @@ Each program was developed on its own branch and then merged into `main`:
 | `q3-ping-pong` | Question 3 |
 | `q4-scatter-gather` | Question 4 |
 
+## Quick start
+
+```
+cd q3-ping-pong      && scripts\run.bat            # PingPong, 2 processes
+cd q4-scatter-gather && scripts\run.bat            # ScatterGather, 4 processes
+cd q1-ide-debugging  && scripts\run-multicore.bat  # DebugSum, 4 processes
+cd q2-cluster-admin  && scripts\run-local.bat      # RuntimeInfo, 4 processes, -Xmx512m
+```
+
+On Linux use the matching `.sh` scripts.
+
