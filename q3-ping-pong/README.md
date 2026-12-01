@@ -24,3 +24,12 @@ Program: `src/PingPong.java` (2 processes).
 
 Any MPI program can be written with only these six; everything else is for convenience or speed.
 
+## 3. Point-to-point vs collective
+
+- **Point-to-point**: exactly two processes - one sender, one receiver - matched by
+  communicator, source/destination rank and tag (`Send`/`Recv`, `Isend`/`Irecv`, `Sendrecv`).
+  The programmer decides the pattern.
+- **Collective**: *every* process in a communicator calls the same routine (`Bcast`, `Scatter`,
+  `Gather`, `Reduce`, `Barrier`, ...). There are no tags; the library chooses an efficient pattern
+  (for example tree-based). If one rank skips the call, the others wait forever.
+
