@@ -12,3 +12,9 @@ Java message-passing programs and notes using **MPJ Express**.
 | `q3-ping-pong/` | Q3 | MPI lifecycle and communicators, `PingPong.java` |
 | `q4-scatter-gather/` | Q4 | Scatter/Gather theory, `ScatterGather.java` |
 
+## Prerequisites
+
+- JDK 8 or newer (`JAVA_HOME` set)
+- MPJ Express, with `MPJ_HOME` set and `%MPJ_HOME%\bin` (or `$MPJ_HOME/bin`) on `PATH`
+- Eclipse with the MPJ Express Debugger plugin (Q1 only)
+
