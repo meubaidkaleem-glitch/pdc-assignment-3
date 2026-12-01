@@ -57,3 +57,12 @@ public class DebugSum {
         MPI.Finalize();
     }
 
+    /** Adds the integers from..to. Step Over walks this loop line by line. */
+    private static long partialSum(int from, int to) {
+        long sum = 0;
+        for (int i = from; i <= to; i++) {
+            sum += i;            // BREAKPOINT: Step Over, then Step Return
+        }
+        return sum;
+    }
+}
