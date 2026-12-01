@@ -20,3 +20,9 @@ root sendbuf: [ 1  2  3  4 | 5  6  7  8 | 9 10 11 12 | 13 14 15 16 ]
                  rank 0       rank 1       rank 2        rank 3
 ```
 
+## 3. Gather
+
+Gather is the inverse. Every rank sends `sendcount` elements; the root places the block from rank `i`
+at position `recvoffset + i * recvcount` of its receive buffer, so the blocks come back in rank order
+into one array. Only the root's receive buffer is filled.
+
