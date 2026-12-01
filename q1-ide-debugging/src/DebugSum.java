@@ -30,3 +30,7 @@ public class DebugSum {
 
         System.out.println("Process " + rank + " of " + size + " started on " + host);
 
+        int chunk = N / size;
+        int start = rank * chunk + 1;
+        int end = (rank == size - 1) ? N : start + chunk - 1;
+
