@@ -77,3 +77,15 @@ public class PingPong {
                 + " after " + round + " round trips, stopping.");
     }
 
+    /**
+     * Process 1 keeps a local copy of the counter. Each pass it receives the
+     * value, adds 1 and returns it. When the value it sends back reaches
+     * LIMIT it knows process 0 will stop too, so it leaves the loop.
+     */
+    private static void runProcessOne() throws MPIException {
+        int[] counter = {0};
+
+        while (counter[0] < LIMIT) {
+            MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, PROC_ZERO, PING_TAG);
+            System.out.println("    Process 1 received counter = " + counter[0]);
+
