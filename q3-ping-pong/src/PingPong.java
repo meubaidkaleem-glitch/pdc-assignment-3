@@ -68,3 +68,8 @@ public class PingPong {
                     + counter[0] + " to Process 1");
             MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, PROC_ONE, PING_TAG);
 
+            MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, PROC_ONE, PONG_TAG);
+            System.out.println("[Round " + round + "] Process 0 received counter = "
+                    + counter[0] + " from Process 1");
+        }
+
