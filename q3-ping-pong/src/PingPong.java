@@ -26,3 +26,10 @@ public class PingPong {
     private static final int PROC_ZERO = 0;
     private static final int PROC_ONE = 1;
 
+    public static void main(String[] args) throws MPIException {
+        // ---- Stage 1: initialise the MPI environment ----
+        MPI.Init(args);
+
+        int rank = MPI.COMM_WORLD.Rank();   // MPI_COMM_RANK
+        int size = MPI.COMM_WORLD.Size();   // MPI_COMM_SIZE
+
