@@ -105,3 +105,10 @@ Fixes:
 5. Check every host in `machines` resolves and responds (`ping`) and that the firewall allows the
    daemon port (10000 by default) and the MPJ ports.
 
+## 8. Running from the command line
+
+```
+cd q1-ide-debugging
+scripts\run-multicore.bat      (Windows)
+./scripts/run-multicore.sh     (Linux/macOS)
+```
