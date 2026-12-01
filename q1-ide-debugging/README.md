@@ -45,3 +45,14 @@ mpjrun.bat -np 2 -dev multicore  (should print the usage / start without "not re
 4. Click *Add External JARs...* and choose `%MPJ_HOME%\lib\mpj.jar`.
 5. *Apply and Close*. The red error markers on `import mpi.*` disappear.
 
+## 4. Multicore run configuration
+
+1. *Run > Run Configurations...*, double-click **MPJ Express Application** to make a new one.
+2. **Main** tab: Project = `PDC_A3`, Main class = `DebugSum`.
+3. **MPJ** tab (the plugin's settings page):
+   - **MPJ_HOME / environment path**: browse to the MPJ Express folder, e.g. `C:\mpj`.
+   - **Number of processes**: `4`.
+   - **Device**: `multicore` (all ranks run as threads inside one JVM).
+4. *Apply* then *Run*. The Console shows one "Process r of 4 started" line per rank and the
+   total `5050`.
+
