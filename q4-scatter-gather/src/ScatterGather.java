@@ -56,3 +56,5 @@ public class ScatterGather {
         MPI.COMM_WORLD.Scatter(sendbuf, 0, UNIT_SIZE, MPI.INT,
                 recvbuf, 0, UNIT_SIZE, MPI.INT, ROOT);
 
+        System.out.println("Process " + rank + " received : " + Arrays.toString(recvbuf));
+
