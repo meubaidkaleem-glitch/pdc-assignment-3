@@ -43,3 +43,14 @@ public class DebugSum {
             // BREAKPOINT: watch each worker thread reach its Send
             MPI.COMM_WORLD.Send(local, 0, 1, MPI.LONG, ROOT, SUM_TAG);
         } else {
+            long total = local[0];
+            long[] incoming = new long[1];
+            for (int src = 1; src < size; src++) {
+                MPI.COMM_WORLD.Recv(incoming, 0, 1, MPI.LONG, src, SUM_TAG);
+                total += incoming[0];
+            }
+            // BREAKPOINT: inspect "total" in the Variables view
+            System.out.println("Total of 1.." + N + " = " + total
+                    + " (expected " + ((long) N * (N + 1) / 2) + ")");
+        }
+
