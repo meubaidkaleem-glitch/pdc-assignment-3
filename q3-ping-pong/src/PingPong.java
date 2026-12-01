@@ -33,3 +33,12 @@ public class PingPong {
         int rank = MPI.COMM_WORLD.Rank();   // MPI_COMM_RANK
         int size = MPI.COMM_WORLD.Size();   // MPI_COMM_SIZE
 
+        if (size != 2) {
+            if (rank == PROC_ZERO) {
+                System.out.println("PingPong needs exactly 2 processes, got " + size
+                        + ". Run with: mpjrun -np 2 PingPong");
+            }
+            MPI.Finalize();
+            return;
+        }
+
