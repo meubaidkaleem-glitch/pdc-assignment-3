@@ -11,3 +11,16 @@ Program: `src/PingPong.java` (2 processes).
 3. **Exit cleanly** - `MPI.Finalize()` waits for outstanding communication to complete and releases
    the runtime's resources. Every process must call it; no MPI calls are allowed afterwards.
 
+## 2. The six core routines
+
+| MPI routine | MPJ Express call | Role |
+|---|---|---|
+| `MPI_INIT` | `MPI.Init(args)` | Starts MPI; returns the application's own arguments |
+| `MPI_COMM_SIZE` | `MPI.COMM_WORLD.Size()` | Number of processes in the communicator |
+| `MPI_COMM_RANK` | `MPI.COMM_WORLD.Rank()` | This process's id, `0 .. size-1` |
+| `MPI_SEND` | `MPI.COMM_WORLD.Send(buf, offset, count, type, dest, tag)` | Sends `count` items from `buf` to rank `dest` with a tag |
+| `MPI_RECV` | `MPI.COMM_WORLD.Recv(buf, offset, count, type, source, tag)` | Blocks until a matching message arrives, stores it in `buf`, returns a `Status` |
+| `MPI_FINALIZE` | `MPI.Finalize()` | Shuts MPI down |
+
+Any MPI program can be written with only these six; everything else is for convenience or speed.
+
