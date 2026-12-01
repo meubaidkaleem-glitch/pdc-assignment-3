@@ -3,3 +3,12 @@
 Parallel and Distributed Computing Lab (CS-426L), Fall 2026 - Assignment 3.
 Java message-passing programs and notes using **MPJ Express**.
 
+## Repository layout
+
+| Folder | Question | Contents |
+|---|---|---|
+| `q1-ide-debugging/` | Q1 | Eclipse + MPJ Express debugger setup, `DebugSum.java` practice program |
+| `q2-cluster-admin/` | Q2 | Device comparison, `nativempjdev.dll` build, machines file, daemon scripts, `RuntimeInfo.java` |
+| `q3-ping-pong/` | Q3 | MPI lifecycle and communicators, `PingPong.java` |
+| `q4-scatter-gather/` | Q4 | Scatter/Gather theory, `ScatterGather.java` |
+
