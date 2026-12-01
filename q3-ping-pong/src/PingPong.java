@@ -14,3 +14,15 @@ import mpi.MPIException;
  */
 public class PingPong {
 
+    /** Counter value at which the exchange stops. */
+    private static final int LIMIT = 10;
+
+    /** Tag for messages going 0 -> 1 ("ping"). */
+    private static final int PING_TAG = 100;
+
+    /** Tag for messages going 1 -> 0 ("pong"). */
+    private static final int PONG_TAG = 200;
+
+    private static final int PROC_ZERO = 0;
+    private static final int PROC_ONE = 1;
+
