@@ -9,3 +9,5 @@ case "$1" in
   status) "$MPJ_HOME/bin/mpjstatus" "$MACHINES" ;;
   clean)  "$MPJ_HOME/bin/mpjclean"  "$MACHINES" ;;
   halt)   "$MPJ_HOME/bin/mpjhalt"   "$MACHINES" ;;
+  *) echo "usage: $0 boot|status|clean|halt"; exit 1 ;;
+esac
