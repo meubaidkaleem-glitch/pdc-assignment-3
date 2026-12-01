@@ -54,3 +54,17 @@ public class PingPong {
         MPI.Finalize();
     }
 
+    /**
+     * Process 0 starts the counter at 0, sends it, then waits for the
+     * incremented value. It stops once the returned value reaches LIMIT.
+     */
+    private static void runProcessZero() throws MPIException {
+        int[] counter = {0};
+        int round = 0;
+
+        while (counter[0] < LIMIT) {
+            round++;
+            System.out.println("[Round " + round + "] Process 0 sends counter = "
+                    + counter[0] + " to Process 1");
+            MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, PROC_ONE, PING_TAG);
+
