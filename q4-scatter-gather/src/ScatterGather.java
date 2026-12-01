@@ -30,3 +30,12 @@ public class ScatterGather {
         int rank = MPI.COMM_WORLD.Rank();
         int size = MPI.COMM_WORLD.Size();
 
+        if (size != EXPECTED_PROCS) {
+            if (rank == ROOT) {
+                System.out.println("ScatterGather needs " + EXPECTED_PROCS
+                        + " processes, got " + size + ". Run with: mpjrun -np 4 ScatterGather");
+            }
+            MPI.Finalize();
+            return;
+        }
+
