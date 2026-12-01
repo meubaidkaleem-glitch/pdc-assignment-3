@@ -76,3 +76,14 @@ mpjrun.bat -np 2 -dev multicore  (should print the usage / start without "not re
 6. Because ranks block on `Send`/`Recv`, resume the workers before expecting the root's
    receive loop to move on.
 
+## 6. Remote debugging: multicore vs cluster
+
+| | Multicore mode | Cluster (distributed) mode |
+|---|---|---|
+| Where ranks run | Threads in one JVM on this machine | Separate JVMs on several machines (`niodev`/`hybdev`) |
+| How the debugger connects | One JDWP **socket on the host**, e.g. `localhost:8000`; Eclipse attaches once and sees every rank as a thread | Each remote JVM opens its own debug port; the hosts/ports are listed in a **configuration file** (machines file) the plugin reads, and Eclipse attaches to each `host:port` |
+| Setup | Only the MPJ Parameters port | Daemons running on every node (`mpjboot machines`), same `MPJ_HOME` and class files on each node, firewall open for the debug and MPJ ports |
+| Manual attach | *Debug Configurations > Remote Java Application*, host `localhost`, port `8000` | Same dialog once per node, host = node name/IP, port as given in the configuration file |
+
+Sample configuration file: `conf/machines`.
+
