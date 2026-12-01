@@ -87,3 +87,21 @@ mpjrun.bat -np 2 -dev multicore  (should print the usage / start without "not re
 
 Sample configuration file: `conf/machines`.
 
+## 7. Fixing working-directory (state partition) errors in cluster runs
+
+In cluster mode each daemon starts the JVM on its own node with a working directory taken from the
+launching machine. If that path does not exist on a node (different drive letter, user folder or
+project path), the ranks split into a group that starts and a group that fails, and the job hangs or
+stops with a working-directory / class-not-found error.
+
+Fixes:
+
+1. Put the compiled classes in **the same absolute path on every node**, or on a shared/network
+   folder mounted identically.
+2. Pass that path explicitly: `mpjrun.bat -np 4 -dev niodev -machinesfile machines -wdir C:\pdc\bin DebugSum`.
+3. Keep `MPJ_HOME` identical on all nodes and restart the daemons after any change
+   (`mpjhalt machines` then `mpjboot machines`).
+4. Run `mpjclean machines` to kill leftover JVMs from the failed run before trying again.
+5. Check every host in `machines` resolves and responds (`ping`) and that the firewall allows the
+   daemon port (10000 by default) and the MPJ ports.
+
