@@ -20,3 +20,9 @@ and MS-MPI (both the runtime and the SDK) installed.
 C:\Program Files (x86)\Microsoft SDKs\MPI\Include
 ```
 
+## Step 3 - Link MS-MPI
+
+- *Linker > General > Additional Library Directories*:
+  `C:\Program Files (x86)\Microsoft SDKs\MPI\Lib\x64`
+- *Linker > Input > Additional Dependencies*: add `msmpi.lib`
+
