@@ -37,3 +37,11 @@ mpjrun.bat -np 2 -dev multicore  (should print the usage / start without "not re
    **MPJ Express Application**. If it is missing, restart Eclipse with `eclipse.exe -clean` (as
    Administrator) so the plugin cache is rebuilt.
 
+## 3. Creating the project and linking `mpj.jar`
+
+1. *File > New > Java Project*, name it e.g. `PDC_A3`, click *Finish*.
+2. Copy `src/DebugSum.java` (and the Q3/Q4 programs) into the project's `src` folder.
+3. Right-click the project > *Build Path > Configure Build Path... > Libraries* tab.
+4. Click *Add External JARs...* and choose `%MPJ_HOME%\lib\mpj.jar`.
+5. *Apply and Close*. The red error markers on `import mpi.*` disappear.
+
